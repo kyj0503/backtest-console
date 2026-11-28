@@ -5,9 +5,13 @@ on:
     branches: [main, develop]
   push:
     branches: [main, develop]
+    paths-ignore:
+      - '.github/**'
+      - 'gateway/**'
+      - 'Dockerfile'
+      - 'package.json'
+      - 'package-lock.json'
   workflow_dispatch:
-  schedule:
-    - cron: '18 18 * * 0'
 
 permissions:
   contents: read
@@ -33,7 +37,7 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           options=()
-          if [[ $EVENT == schedule ]]; then options+=(--no-cache-filter gateway,runtime); fi
+          if [[ $EVENT == workflow_dispatch ]]; then options+=(--no-cache-filter gateway,runtime); fi
           docker buildx build --load --pull "${options[@]}" --target runtime -t oci-candidate:test .
       - uses: ./.github/actions/scan-image
         with:
@@ -43,7 +47,7 @@ jobs:
 
   publish:
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !endsWith(github.actor, '[bot]')))
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 25
     permissions:
@@ -78,7 +82,7 @@ jobs:
             VITE_TURNSTILE_SITE_KEY=${{ vars.VITE_TURNSTILE_SITE_KEY }}
           platforms: linux/arm64
           pull: true
-          no-cache-filters: ${{ github.event_name == 'schedule' && 'gateway,runtime' || '' }}
+          no-cache-filters: ${{ github.event_name == 'workflow_dispatch' && 'gateway,runtime' || '' }}
           push: true
           tags: |
             ghcr.io/kyj0503/backtest-console:${{ github.ref_name }}

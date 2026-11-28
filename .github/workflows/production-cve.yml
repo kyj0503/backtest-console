@@ -66,4 +66,5 @@ jobs:
         with:
           image: ${{ needs.inventory.outputs.image }}
           platform: linux/arm64
+          notify-on-any-cve: 'true'
           report: running-backtest-fe

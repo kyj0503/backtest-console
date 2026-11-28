@@ -3,9 +3,6 @@ on:
   pull_request:
     branches: [main]
     paths: ['Dockerfile', '.github/workflows/gateway-image.yml']
-  push:
-    branches: [main]
-    paths: ['Dockerfile', '.github/workflows/gateway-image.yml']
   workflow_dispatch:
 
 permissions:
@@ -33,7 +30,7 @@ jobs:
           report: host-nginx-${{ matrix.arch }}
 
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     needs: verify
     runs-on: ubuntu-24.04
     permissions:
