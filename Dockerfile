@@ -74,7 +74,13 @@ RUN npm run build
 
 # Stage 4: Serve the application with Nginx
 FROM nginx:1.30.7-alpine@sha256:caf4e1e032a20f9c3c5e28fc7f25ffd768ad8677b4975c54193075997b3a97e3 AS runtime
-RUN apk add --no-cache --upgrade 'libxml2>=2.13.9-r3'
+RUN apk add --no-cache --upgrade \
+    'busybox>=1.37.0-r32' \
+    'busybox-binsh>=1.37.0-r32' \
+    'libcrypto3>=3.5.10-r0' \
+    'libssl3>=3.5.10-r0' \
+    'libxml2>=2.13.9-r3' \
+    'ssl_client>=1.37.0-r32'
 
 
 COPY --from=build /app/dist /usr/share/nginx/html
