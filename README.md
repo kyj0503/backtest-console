@@ -56,7 +56,7 @@ shadcn으로 생성한 UI 컴포넌트는 저장소 소스에 포함되어 있�
 - GitHub의 production Environment에 `OCI_SSH_KEY` Secret과 `OCI_HOST`, `OCI_USER`, `OCI_KNOWN_HOSTS`, `TS_CLIENT_ID`, `TS_AUDIENCE` Variables가 필요합니다.
 - 자동 GITHUB_TOKEN으로 GHCR를 사용하고 Tailscale OIDC로 github-oci의 SSH에 연결합니다.
 - 프론트엔드는 현재 비밀 런타임 환경변수가 필요하지 않습니다. VITE_* 값은 공개 번들에 포함되므로 비밀값을 넣지 않습니다.
-- 실패 시 이전 릴리스를 복원합니다. 공통 Nginx는 `/opt/gateway`에서 별도로 관리합니다.
+- 실패 시 이전 릴리스를 복원합니다. 운영 서버의 Ubuntu Nginx가 로컬 포트 18080로 요청을 전달합니다.
 - main 대상 PR은 사용자가 직접 병합합니다.
 
 ## 소스 규칙

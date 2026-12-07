@@ -5,6 +5,8 @@ services:
     image: ${APP_IMAGE:?}
     container_name: ${APP_CONTAINER:?}
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:18080:80"
     logging:
       driver: json-file
       options:
